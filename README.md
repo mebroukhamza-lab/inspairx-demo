@@ -1,11 +1,11 @@
-# INSPAIRX Career Club homepage redesign
+# INSPAIRX Career Club demo
 
-Open `index.html` (Arabic) or `fr.html` (French) in a browser.
+A complete static demo in Arabic (`index.html`) and French (`fr.html`): 11 pages per language, no server needed.
 
-- `content.mjs`: all copy in both languages
-- `build.mjs`: page markup. Run `node build.mjs` after any edit; it regenerates both HTML files
+- `content.mjs`: homepage copy. `pages.mjs`: copy for the other pages
+- `build.mjs`: markup. Run `node build.mjs` after any edit; it regenerates every HTML file
 - `styles.css`: design tokens at the top, light and dark
-- `app.js`: theme, mobile menu, profile tabs, hides finished events
+- `app.js`: countdown, programme filters, photo viewer, demo forms, member space preview
 
-Links go to the live site. The event, plans, expert and partner are copied by hand from the
-live homepage on 31 December 2026; connect them to the existing API when moving this into the Next.js app.
+Forms are demonstrations: entries stay in the visitor's browser and are never sent.
+Event, prices, expert and partner were copied by hand on 31 December 2026.
