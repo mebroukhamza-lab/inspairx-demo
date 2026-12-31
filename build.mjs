@@ -135,7 +135,7 @@ function render(t, x, key) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/plex-${t.lang === 'ar' ? 'ar' : 'la'}-500.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');try{var s=localStorage.getItem('icc-theme');if(s)document.documentElement.dataset.theme=s;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var s=localStorage.getItem('icc-theme');if(s)document.documentElement.dataset.theme=s}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 ${extra}</head>
