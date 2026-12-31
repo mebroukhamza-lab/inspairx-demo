@@ -5,7 +5,7 @@ const SITE = 'https://inspairx-members.vercel.app';
 const EVENT = SITE + '/events/3e37cffe-440f-47aa-b214-83bbc97e3c98';
 const EVENT_END = '2027-01-30T12:46:00+01:00';
 const LINKEDIN = 'https://www.linkedin.com/in/ayoubaitelmaalem';
-const url = p => p.startsWith('http') ? p : SITE + p;
+const url = p => /^(http|#)/.test(p) ? p : SITE + p;
 const here = new URL('.', import.meta.url);
 
 // Intrinsic size, read from the WebP header, so images never shift the layout.
@@ -36,30 +36,30 @@ const page = t => { const u = t.ui; return `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/plex-${t.lang === 'ar' ? 'ar' : 'la'}-500.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');try{var s=localStorage.getItem('icc-theme');if(s)document.documentElement.dataset.theme=s}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var s=localStorage.getItem('icc-theme');if(s)document.documentElement.dataset.theme=s;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Event', name: t.event.name, startDate: '2027-01-04T20:45:00+01:00', endDate: EVENT_END, eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode', location: { '@type': 'Place', name: 'Casablanca', address: 'Casablanca, MA' }, organizer: { '@type': 'Organization', name: 'INSPAIRX Career Club', url: SITE }, url: EVENT })}</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">${u.skip}</a>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="${t.file}" aria-label="INSPAIRX Career Club"><img class="mark-l" src="assets/img/mark-purple.png" alt="" width="30" height="36"><img class="mark-d" src="assets/img/mark-cream.png" alt="" width="30" height="36"><span><b>INSPAIRX</b> Career Club</span></a>
   <button class="tool burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="${u.menu}">${I.menu}</button>
   <div class="menu" id="menu">
     <nav aria-label="${u.nav}">${t.nav.map(([l, h]) => `<a href="${url(h)}">${l}</a>`).join('')}</nav>
-    <div class="tools"><button class="tool" type="button" data-theme-toggle aria-label="${u.theme}">${I.theme}</button><a class="quiet" href="${t.other.file}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a><a class="quiet" href="${url('/login')}">${u.login}</a></div>
+    <div class="tools"><button class="tool" type="button" data-theme-toggle aria-pressed="false" title="${u.theme}" aria-label="${u.theme}">${I.theme}</button><a class="quiet" href="${t.other.file}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a><a class="quiet" href="${url('/login')}">${u.login}</a></div>
   </div>
   <a class="btn btn-main btn-sm" href="${url('/join')}">${u.join}</a>
 </div></header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="hero">
   <div class="hero-text"><p class="motto" lang="en" dir="ltr">Be the future you want</p><h1>${t.hero.h}</h1><p class="lead">${t.hero.p}</p>
     <div class="actions"><a class="btn btn-light" href="${url('/join')}">${u.join}</a><a class="btn btn-ghost" href="${url('/events')}">${t.hero.second}</a></div></div>
   <div class="hero-photo">${img('meeting-1', t.hero.alt, true)}</div>
 </section>
-<aside class="next" data-until="${EVENT_END}" aria-label="${t.event.label}"><a class="wrap" href="${EVENT}"><span class="next-label">${t.event.label}</span><b>${t.event.name}</b><span>${t.event.when}</span><span class="next-where">${t.event.where}</span><span class="go">${t.event.cta} ${I.arrow}</span></a></aside>
+<aside class="next" data-until="${EVENT_END}" aria-label="${t.event.label}"><a class="wrap" href="${EVENT}"><span class="next-label">${t.event.label}</span><b>${t.event.name}</b><span>${t.event.when}</span><span class="next-where">${t.event.where}</span><span class="status">${t.event.open}</span><span class="go">${t.event.cta} ${I.arrow}</span></a></aside>
 
 <section class="band wrap" aria-labelledby="about">
   <div class="split"><h2 id="about">${t.about.h}</h2><p class="big">${t.about.p}</p></div>
@@ -110,18 +110,18 @@ const page = t => { const u = t.ui; return `<!doctype html>
 </section>
 
 <section class="band wrap flush" data-until="${EVENT_END}" aria-labelledby="events"><div class="head row"><h2 id="events">${t.event.h}</h2><a class="more" href="${url('/events')}">${u.all} ${I.arrow}</a></div>
-  <a class="event" href="${EVENT}"><img src="assets/img/api-a.webp" alt="" width="1200" height="675" loading="lazy"><div><p class="who">${t.event.open}</p><h3>${t.event.name}</h3><p>${t.event.p}</p><p class="meta">${t.event.when}<br>${t.event.where}</p><span class="go">${t.event.cta} ${I.arrow}</span></div></a>
+  <a class="event" href="${EVENT}"><img src="assets/img/api-a.webp" alt="" width="1200" height="675" loading="lazy"><div><p class="status">${t.event.open}</p><h3>${t.event.name}</h3><p>${t.event.p}</p><p class="meta">${t.event.when}<br>${t.event.where}</p><span class="go">${t.event.cta} ${I.arrow}</span></div></a>
 </section>
 
 <section class="band wrap duo flush"><div aria-labelledby="expert" role="group"><div class="head row"><h2 id="expert" class="small">${t.expert.h}</h2><a class="more" href="${url('/experts')}">${u.all} ${I.arrow}</a></div>
-  <div class="person">${img('api-b', '')}<div><h3>${t.expert.name}</h3><p>${t.expert.p}</p><a href="${LINKEDIN}" rel="noopener">${t.expert.link}</a></div></div></div>
+  <div class="person">${img('api-b', '')}<div><h3>${t.expert.name}</h3><p>${t.expert.p}</p><a href="${LINKEDIN}" rel="noopener">${t.expert.link}${I.out}</a></div></div></div>
   <div aria-labelledby="partners" role="group"><div class="head"><h2 id="partners" class="small">${t.partners.h}</h2></div>${t.partners.items.map(([a, b]) => `<h3>${a}</h3><p>${b}</p>`).join('')}</div>
 </section>
 
 <section class="final"><div class="wrap"><div><h2>${t.final.h}</h2><p>${t.final.p}</p></div><div class="actions"><a class="btn btn-light" href="${url('/join')}">${u.join}</a><a class="btn btn-ghost" href="${url('/events')}">${t.hero.second}</a></div></div></section>
 </main>
 
-<footer class="foot"><div class="wrap"><div class="foot-top"><p><b>INSPAIRX Career Club</b><br><bdi>${t.address}</bdi></p><nav aria-label="${u.footnav}">${t.nav.map(([l, h]) => `<a href="${url(h)}">${l}</a>`).join('')}</nav></div><p class="legal">${t.legal}</p></div></footer>
+<footer class="foot"><div class="wrap"><div class="foot-top"><p><b>INSPAIRX Career Club</b><br><bdi>${t.address}</bdi></p><nav aria-label="${u.footnav}">${t.nav.map(([l, h]) => `<a href="${url(h)}">${l}</a>`).join('')}</nav></div><div class="foot-end"><p class="legal">${t.legal}</p><a href="#top">${u.top}</a></div></div></footer>
 </body>
 </html>
 `; };
